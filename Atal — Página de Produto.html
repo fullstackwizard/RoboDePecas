@@ -1,0 +1,471 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Atal — Página de Produto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<style>
+/* ── Tokens ──────────────────────────────────────────────── */
+:root {
+  --bg:        #f5f6f8;
+  --surface:   #ffffff;
+  --border:    #e2e5eb;
+  --fg:        #111318;
+  --fg2:       #5a6075;
+  --fg3:       #9199ae;
+  --accent:    #c8102e;        /* vermelho Atal */
+  --accent2:   #f3e9eb;        /* tint do acento */
+  --ok:        #1a7a4a;
+  --ok-bg:     #e6f4ed;
+  --tag-bg:    #eef0f5;
+  --tag-fg:    #3a4060;
+  --shadow:    0 1px 3px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.05);
+  --r:         10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:      #0e0f14;
+    --surface: #181b24;
+    --border:  #252835;
+    --fg:      #e8eaf0;
+    --fg2:     #8f96ae;
+    --fg3:     #555c78;
+    --accent:  #e02040;
+    --accent2: #2a0f15;
+    --ok:      #34c478;
+    --ok-bg:   #0a2619;
+    --tag-bg:  #1f2235;
+    --tag-fg:  #a0a8c8;
+    --shadow:  0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:      #0e0f14; --surface: #181b24; --border: #252835;
+  --fg:      #e8eaf0; --fg2:    #8f96ae; --fg3:   #555c78;
+  --accent:  #e02040; --accent2:#2a0f15;
+  --ok:      #34c478; --ok-bg:  #0a2619;
+  --tag-bg:  #1f2235; --tag-fg: #a0a8c8;
+  --shadow:  0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  padding-left:  max(16px, env(safe-area-inset-left,  0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+  min-height: 100%;
+}
+img { max-width: 100%; display: block; }
+
+/* ── Page shell ───────────────────────────────────────────── */
+.page { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+
+/* ── Top bar / breadcrumb ──────────────────────────────────── */
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .78rem; color: var(--fg3);
+}
+.breadcrumb a { color: var(--fg2); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb span { color: var(--fg3); }
+
+/* ── Hero grid ─────────────────────────────────────────────── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 700px) { .hero { grid-template-columns: 1fr; } }
+
+/* ── Image box ─────────────────────────────────────────────── */
+.img-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1;
+  position: relative;
+}
+.img-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  color: var(--fg3); font-size: .85rem;
+}
+.img-placeholder svg { opacity: .3; }
+.img-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--ok-bg); color: var(--ok);
+  font-size: .72rem; font-weight: 600; letter-spacing: .3px;
+  padding: 4px 10px; border-radius: 20px;
+}
+
+/* ── Info pane ─────────────────────────────────────────────── */
+.info { display: flex; flex-direction: column; gap: 18px; }
+
+.supplier-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.supplier-badge {
+  background: var(--accent); color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .78rem; font-weight: 700; letter-spacing: .5px;
+  padding: 4px 11px; border-radius: 6px;
+}
+.cod-ref { font-size: .78rem; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.cod-ref strong { color: var(--fg2); font-weight: 500; }
+
+.product-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem; font-weight: 700; line-height: 1.3;
+  text-wrap: balance;
+  color: var(--fg);
+}
+.product-subtitle {
+  font-size: .88rem; color: var(--fg2); line-height: 1.55;
+  margin-top: -6px;
+}
+
+/* tags de compatibilidade */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  background: var(--tag-bg); color: var(--tag-fg);
+  font-size: .75rem; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+}
+.tag-accent {
+  background: var(--accent2); color: var(--accent);
+}
+
+/* ── Dimensões ─────────────────────────────────────────────── */
+.dims-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.dim-item { display: flex; flex-direction: column; gap: 2px; }
+.dim-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .8px; color: var(--fg3); font-weight: 600; }
+.dim-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+.dim-unit  { font-size: .7rem; color: var(--fg3); }
+
+/* ── Especificações ────────────────────────────────────────── */
+.specs-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.specs-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .82rem; font-weight: 700; letter-spacing: .4px;
+  text-transform: uppercase; color: var(--fg2);
+}
+.spec-row {
+  display: flex; align-items: baseline;
+  gap: 12px; padding: 11px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-row:nth-child(even) { background: var(--bg); }
+.spec-key { flex: 0 0 160px; font-size: .82rem; color: var(--fg2); font-weight: 500; }
+.spec-val { flex: 1; font-size: .85rem; color: var(--fg); font-variant-numeric: tabular-nums; }
+.spec-val strong { color: var(--accent); }
+
+/* ── Estoque ───────────────────────────────────────────────── */
+.stock-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px;
+  background: var(--ok-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.stock-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--ok); flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent);
+}
+.stock-label { font-size: .85rem; color: var(--ok); font-weight: 600; }
+.stock-qty   { font-size: .78rem; color: var(--fg3); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* ── CTA ───────────────────────────────────────────────────── */
+.cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-primary {
+  flex: 1; min-width: 140px;
+  background: var(--accent); color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .9rem; font-weight: 700; letter-spacing: .3px;
+  padding: 13px 20px; border-radius: 8px; border: none; cursor: pointer;
+  transition: filter .15s;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-secondary {
+  background: var(--surface); color: var(--fg2);
+  border: 1px solid var(--border);
+  font-size: .88rem; font-weight: 500;
+  padding: 13px 18px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer;
+}
+
+/* ── Bloco de código para exportação ───────────────────────── */
+.export-note {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 20px;
+}
+.export-note h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .82rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--fg3); margin-bottom: 12px;
+}
+.export-note p { font-size: .84rem; color: var(--fg2); line-height: 1.6; }
+.export-note code {
+  display: inline-block;
+  background: var(--tag-bg); color: var(--accent);
+  padding: 1px 6px; border-radius: 4px;
+  font-size: .82rem; font-family: 'Courier New', monospace;
+}
+
+/* ── Tabela de exemplos ────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: .82rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+th {
+  background: var(--bg); color: var(--fg2);
+  font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .6px;
+  padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  color: var(--fg); font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--tag-bg); }
+.td-code { color: var(--accent); font-weight: 600; font-size: .78rem; }
+.td-ok { color: var(--ok); font-weight: 600; }
+.td-name { color: var(--fg); max-width: 320px; }
+
+/* ── Section divider ───────────────────────────────────────── */
+.section-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.2px; color: var(--fg3);
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+</style>
+
+<div class="page">
+
+  <!-- breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="#">Início</a><span>/</span>
+    <a href="#">Compressores</a><span>/</span>
+    <span>SANDEN 7H15 SCANIA 10PK 24V</span>
+  </nav>
+
+  <!-- hero: imagem + info -->
+  <div class="hero">
+
+    <!-- coluna esquerda: foto do produto -->
+    <div class="img-box">
+      <div class="img-badge">Em Estoque</div>
+      <div class="img-placeholder">
+        <!-- ícone compressor estilizado -->
+        <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="30" width="72" height="40" rx="6" fill="currentColor"/>
+          <rect x="20" y="38" width="20" height="24" rx="3" fill="var(--bg)" opacity=".5"/>
+          <circle cx="60" cy="50" r="14" fill="var(--bg)" opacity=".5"/>
+          <circle cx="60" cy="50" r="8" fill="currentColor" opacity=".3"/>
+          <rect x="6" y="44" width="6" height="12" rx="2" fill="currentColor" opacity=".6"/>
+          <rect x="84" y="44" width="6" height="12" rx="2" fill="currentColor" opacity=".6"/>
+          <rect x="30" y="22" width="36" height="10" rx="3" fill="currentColor" opacity=".5"/>
+        </svg>
+        <span>Foto do produto</span>
+      </div>
+    </div>
+
+    <!-- coluna direita: dados -->
+    <div class="info">
+
+      <div class="supplier-row">
+        <span class="supplier-badge">TCCI</span>
+        <span class="cod-ref">Cód. <strong>21726</strong> &nbsp;·&nbsp; Ref. <strong>40000000A</strong></span>
+      </div>
+
+      <div>
+        <h1 class="product-title">Compressor Sanden 7H15<br>Scania · Polia 10PK · 24V</h1>
+        <p class="product-subtitle" style="margin-top:8px">Passante · Saída para cima · Engate</p>
+      </div>
+
+      <div class="tags">
+        <span class="tag tag-accent">Sanden 7H15</span>
+        <span class="tag">Scania</span>
+        <span class="tag">10PK</span>
+        <span class="tag">24 Volts</span>
+        <span class="tag">Passante</span>
+      </div>
+
+      <!-- Dimensões -->
+      <div class="dims-card">
+        <div class="dim-item">
+          <span class="dim-label">Altura</span>
+          <span class="dim-value">140 <span class="dim-unit">mm</span></span>
+        </div>
+        <div class="dim-item">
+          <span class="dim-label">Comprimento</span>
+          <span class="dim-value">240 <span class="dim-unit">mm</span></span>
+        </div>
+        <div class="dim-item">
+          <span class="dim-label">Largura</span>
+          <span class="dim-value">125 <span class="dim-unit">mm</span></span>
+        </div>
+        <div class="dim-item">
+          <span class="dim-label">Polia Ø</span>
+          <span class="dim-value">120 <span class="dim-unit">mm</span></span>
+        </div>
+        <div class="dim-item">
+          <span class="dim-label">Polia</span>
+          <span class="dim-value">10 <span class="dim-unit">PK</span></span>
+        </div>
+        <div class="dim-item">
+          <span class="dim-label">Voltagem</span>
+          <span class="dim-value">24 <span class="dim-unit">V</span></span>
+        </div>
+      </div>
+
+      <!-- estoque -->
+      <div class="stock-row">
+        <span class="stock-dot"></span>
+        <span class="stock-label">Disponível em estoque</span>
+        <span class="stock-qty">9 unidades</span>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-row">
+        <button class="btn-primary">Solicitar Cotação</button>
+        <button class="btn-secondary">📋 Copiar dados</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Especificações completas -->
+  <div class="specs-card">
+    <div class="specs-header">Especificações Técnicas</div>
+    <div class="spec-row"><span class="spec-key">Descrição completa</span><span class="spec-val">Compressor Sanden 7H15 Scania Polia 10PK 24 Volts Passante Saída Para Cima</span></div>
+    <div class="spec-row"><span class="spec-key">Fabricante / Marca</span><span class="spec-val"><strong>TCCI</strong></span></div>
+    <div class="spec-row"><span class="spec-key">Código interno</span><span class="spec-val">21726</span></div>
+    <div class="spec-row"><span class="spec-key">Código mestre / Ref.</span><span class="spec-val">40000000A</span></div>
+    <div class="spec-row"><span class="spec-key">Modelo do compressor</span><span class="spec-val">Sanden 7H15</span></div>
+    <div class="spec-row"><span class="spec-key">Aplicação</span><span class="spec-val">Scania</span></div>
+    <div class="spec-row"><span class="spec-key">Polia (ranhuras)</span><span class="spec-val">10PK</span></div>
+    <div class="spec-row"><span class="spec-key">Polia diâmetro</span><span class="spec-val">120 mm</span></div>
+    <div class="spec-row"><span class="spec-key">Voltagem</span><span class="spec-val">24 Volts</span></div>
+    <div class="spec-row"><span class="spec-key">Tipo de saída</span><span class="spec-val">Passante · Saída para cima</span></div>
+    <div class="spec-row"><span class="spec-key">Embreagem</span><span class="spec-val">Com engate</span></div>
+    <div class="spec-row"><span class="spec-key">Dimensões (A × C × L)</span><span class="spec-val">140 mm × 240 mm × 125 mm</span></div>
+    <div class="spec-row"><span class="spec-key">Estoque</span><span class="spec-val"><span style="color:var(--ok);font-weight:600">9 unidades disponíveis</span></span></div>
+  </div>
+
+  <!-- Outros produtos do catálogo -->
+  <span class="section-label">Mais itens do catálogo — Compressores</span>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Marca</th>
+          <th>Cód.</th>
+          <th>Referência</th>
+          <th>Descrição</th>
+          <th>Polia</th>
+          <th>Voltagem</th>
+          <th>Dimensões (mm)</th>
+          <th>Estoque</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="supplier-badge" style="font-size:.7rem;padding:3px 8px">TCCI</span></td>
+          <td class="td-code">21726</td>
+          <td class="td-code">40000000A</td>
+          <td class="td-name">Compressor Sanden 7H15 Scania 10PK 24V Passante S/Cima</td>
+          <td>10PK · Ø120mm</td>
+          <td>24V</td>
+          <td>140 × 240 × 125</td>
+          <td class="td-ok">9</td>
+        </tr>
+        <tr>
+          <td><span class="supplier-badge" style="font-size:.7rem;padding:3px 8px;background:var(--tag-bg);color:var(--tag-fg)">MAHLE</span></td>
+          <td class="td-code">5714</td>
+          <td class="td-code">ACP000220</td>
+          <td class="td-name">Compressor Palio Novo 12&gt; / Uno Novo 11&gt; / Mobi Polia 5PK</td>
+          <td>5PK · Ø119mm</td>
+          <td>12V</td>
+          <td>150 × 20 × 150</td>
+          <td class="td-ok">9</td>
+        </tr>
+        <tr>
+          <td><span class="supplier-badge" style="font-size:.7rem;padding:3px 8px;background:var(--tag-bg);color:var(--tag-fg)">ATAL</span></td>
+          <td class="td-code">2609</td>
+          <td class="td-code">AT600079</td>
+          <td class="td-name">Compressor Sanden 5H14 Polia 8PK 24V 8 Orelhas S/Cima Rosca Universal</td>
+          <td>8PK · Ø121mm</td>
+          <td>24V</td>
+          <td>153 × 227 × 155</td>
+          <td class="td-ok">8</td>
+        </tr>
+        <tr>
+          <td><span class="supplier-badge" style="font-size:.7rem;padding:3px 8px;background:var(--tag-bg);color:var(--tag-fg)">DENSO</span></td>
+          <td class="td-code">22509</td>
+          <td class="td-code">AM00TO25</td>
+          <td class="td-name">Compressor Hilux / SW4 10S15C Polia 7PK 12V Passante Importado</td>
+          <td>7PK</td>
+          <td>12V</td>
+          <td>—</td>
+          <td class="td-ok">8</td>
+        </tr>
+        <tr>
+          <td><span class="supplier-badge" style="font-size:.7rem;padding:3px 8px;background:var(--tag-bg);color:var(--tag-fg)">MMARELL</span></td>
+          <td class="td-code">17150</td>
+          <td class="td-code">CPMM7053CS</td>
+          <td class="td-name">Compressor 7H15 Case / New Holland Farmall 12V 4PK 119mm</td>
+          <td>4PK · Ø119mm</td>
+          <td>12V</td>
+          <td>—</td>
+          <td class="td-ok">9</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- nota para o desenvolvedor -->
+  <div class="export-note">
+    <h3>Como os dados são extraídos do Excel</h3>
+    <p>
+      Cada linha do arquivo <code>compressores_matriz.xlsx</code> (1.604 itens) gera uma página de produto.
+      Os campos são separados automaticamente: <code>Descrição Completa</code> é dividida na barra <code>/</code>
+      — antes fica o nome do produto, depois as dimensões (Altura, Comprimento, Largura, Polia diâmetro).
+      Campos como Voltagem e quantidade de ranhuras (5PK, 10PK…) são extraídos por regex do texto.
+      O <code>Sufixo</code> vira o badge de marca, <code>Cód. Interno</code> e <code>Código Mestre</code>
+      ficam visíveis como referências, e <code>Estoque</code> alimenta o indicador de disponibilidade.
+    </p>
+  </div>
+
+</div>
+
+</body></html>

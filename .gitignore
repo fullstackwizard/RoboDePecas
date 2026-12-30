@@ -1,0 +1,5 @@
+# Instalador do Python (100 MB), não pertence ao projeto
+*.msix
+__pycache__/
+*.pyc
+.env

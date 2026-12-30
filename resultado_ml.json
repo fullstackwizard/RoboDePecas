@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "cm": "40000000A",
+    "nome": "COMPRESSOR SANDEN 7H15 SCANIA 10PK 24 VOLTS SAÍDA PARA CIMA COM ENGATE",
+    "cat": "Compressor",
+    "keyword": "COMPRESSOR SANDEN 7H15 SCANIA 10PK 40000000A",
+    "url_busca": "https://lista.mercadolivre.com.br/COMPRESSOR-SANDEN-7H15-SCANIA-10PK-40000000A_PublicationTypeItem",
+    "encontrado": false,
+    "qtd_resultados": 0,
+    "produtos": [],
+    "http_status": 200,
+    "erro": null
+  },
+  {
+    "id": 2,
+    "cm": "ACP000220/CS10099",
+    "nome": "COMPRESSOR PALIO NOVO 12>UNO NOVO 11>MOBI 5PK MAHLE",
+    "cat": "Compressor",
+    "keyword": "COMPRESSOR PALIO NOVO 12>UNO NOVO ACP000220",
+    "url_busca": "https://lista.mercadolivre.com.br/COMPRESSOR-PALIO-NOVO-12%3EUNO-NOVO-ACP000220_PublicationTypeItem",
+    "encontrado": false,
+    "qtd_resultados": 0,
+    "produtos": [],
+    "http_status": 200,
+    "erro": null
+  },
+  {
+    "id": 3,
+    "cm": "CPMM7053CS",
+    "nome": "COMPRESSOR SANDEN 7H15 CASE/ FARMALL 4PK PASSANTE",
+    "cat": "Compressor",
+    "keyword": "COMPRESSOR SANDEN 7H15 CASE/ FARMALL CPMM7053CS",
+    "url_busca": "https://lista.mercadolivre.com.br/COMPRESSOR-SANDEN-7H15-CASE/-FARMALL-CPMM7053CS_PublicationTypeItem",
+    "encontrado": false,
+    "qtd_resultados": 0,
+    "produtos": [],
+    "http_status": 200,
+    "erro": null
+  },
+  {
+    "id": 4,
+    "cm": "AM00TO25-0250RC",
+    "nome": "COMPRESSOR HILUX/SW4 10S15C POLIA 7PK 12 VOLTS PASSANTE",
+    "cat": "Compressor",
+    "keyword": "COMPRESSOR HILUX/SW4 10S15C POLIA 7PK AM00TO25-0250RC",
+    "url_busca": "https://lista.mercadolivre.com.br/COMPRESSOR-HILUX/SW4-10S15C-POLIA-7PK-AM00TO25-0250RC_PublicationTypeItem",
+    "encontrado": false,
+    "qtd_resultados": 0,
+    "produtos": [],
+    "http_status": 200,
+    "erro": null
+  }
+]
